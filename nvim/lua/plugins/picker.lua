@@ -15,6 +15,17 @@ return {
 					mark_all       = "<C-a>",
 					choose_marked  = "<C-q>",
 				},
+				window = {
+					config = function()
+						local height = math.floor(0.618 * vim.o.lines)
+						local width = math.max(vim.o.columns - 4, 1)
+						return {
+							anchor = "NW", height = height, width = width,
+							row = math.floor(0.5 * (vim.o.lines - height)),
+							col = math.floor(0.5 * (vim.o.columns - width)),
+						}
+					end,
+				},
 			})
 		end
 	},
