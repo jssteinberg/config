@@ -47,21 +47,42 @@ return {
 						vim.keymap.del("n", "K", { buffer = args.buf })
 						vim.keymap.del("n", "<c-s>", { buffer = args.buf })
 					end)
-					-- Auto signature help when typing ( or , (only if LSP lists it as a trigger char)
+					-- Auto signature help when typing ( or , (silent if no signatures returned)
 					vim.api.nvim_create_autocmd("InsertCharPre", {
 						buffer = args.buf,
 						callback = function()
 							local char = vim.v.char
 							if char ~= "(" and char ~= "," then return end
+							local buf = args.buf
 							vim.defer_fn(function()
 								if vim.fn.mode() ~= "i" then return end
-								local client = vim.iter(vim.lsp.get_clients({ bufnr = args.buf })):find(function(c)
+								local client = vim.iter(vim.lsp.get_clients({ bufnr = buf })):find(function(c)
 									local sig = c.server_capabilities.signatureHelpProvider
 									return sig and vim.tbl_contains(sig.triggerCharacters or {}, char)
 								end)
-								if client then
-									vim.lsp.buf.signature_help({ focusable = false })
-								end
+								if not client then return end
+								local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+								vim.lsp.buf_request_all(buf, "textDocument/signatureHelp", params, function(results)
+									if vim.fn.mode() ~= "i" then return end
+									local merged, ctx_client_id
+									for cid, res in pairs(results) do
+										if res.result and res.result.signatures and #res.result.signatures > 0 then
+											if not merged then
+												merged = vim.deepcopy(res.result)
+												ctx_client_id = cid
+											else
+												vim.list_extend(merged.signatures, res.result.signatures)
+											end
+										end
+									end
+									if not merged then return end
+									local handler = vim.lsp.handlers["textDocument/signatureHelp"]
+									handler(nil, merged, {
+										method = "textDocument/signatureHelp",
+										client_id = ctx_client_id,
+										bufnr = buf,
+									}, { focusable = false })
+								end)
 							end, 0)
 						end,
 					})
