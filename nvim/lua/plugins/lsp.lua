@@ -47,22 +47,22 @@ return {
 						vim.keymap.del("n", "K", { buffer = args.buf })
 						vim.keymap.del("n", "<c-s>", { buffer = args.buf })
 					end)
-					-- Auto signature help when typing ( or ,
+					-- Auto signature help when typing ( or , (only if LSP lists it as a trigger char)
 					vim.api.nvim_create_autocmd("InsertCharPre", {
 						buffer = args.buf,
 						callback = function()
 							local char = vim.v.char
-							if char == "(" or char == "," then
-								vim.defer_fn(function()
-									if vim.fn.mode() ~= "i" then return end
-									local client = vim.iter(vim.lsp.get_clients({ bufnr = args.buf })):find(function(c)
-										return c.server_capabilities.signatureHelpProvider ~= nil
-									end)
-									if client then
-										vim.lsp.buf.signature_help({ focusable = false })
-									end
-								end, 0)
-							end
+							if char ~= "(" and char ~= "," then return end
+							vim.defer_fn(function()
+								if vim.fn.mode() ~= "i" then return end
+								local client = vim.iter(vim.lsp.get_clients({ bufnr = args.buf })):find(function(c)
+									local sig = c.server_capabilities.signatureHelpProvider
+									return sig and vim.tbl_contains(sig.triggerCharacters or {}, char)
+								end)
+								if client then
+									vim.lsp.buf.signature_help({ focusable = false })
+								end
+							end, 0)
 						end,
 					})
 				end,
