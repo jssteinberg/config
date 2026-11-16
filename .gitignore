@@ -42,3 +42,5 @@ nvim/lua/pack/.DS_Store
 !helix/*
 !opencode/
 !opencode/*
+!agents/
+!agents/*

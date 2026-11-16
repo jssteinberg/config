@@ -1,4 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "share": "disabled",
+  "update": "notify",
+  // Same global preferences as Claude Code (pnpm, no branch/worktree changes)
+  "instructions": ["~/.config/agents/AGENTS.md"],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+      },
+    },
+  },
 }
