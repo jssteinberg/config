@@ -27,10 +27,14 @@ return {
 		config = function()
 			local map = vim.keymap.set
 
-			require("mason").setup({
-				ensure_installed = { "prettierd" },
-				automatic_enable = true,
-			})
+			-- mason.nvim has no ensure_installed; install non-LSP tools via the registry
+			local registry = require("mason-registry")
+			registry.refresh(function()
+				for _, name in ipairs({ "prettierd" }) do
+					local ok, pkg = pcall(registry.get_package, name)
+					if ok and not pkg:is_installed() then pkg:install() end
+				end
+			end)
 			require("mason-lspconfig").setup({
 				automatic_enable = true,
 			})
