@@ -26,7 +26,7 @@ return {
 	{ "kevinhwang91/nvim-bqf", ft = "qf" },
 	-- Hop motion commands
 	{
-		"phaazon/hop.nvim",
+		"smoka7/hop.nvim",
 		cmd = { "HopChar1", "HopVerticalAC", "HopVerticalBC", "HopVertical", "HopLineMW" },
 		config = function() require "hop".setup() end
 	},

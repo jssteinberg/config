@@ -57,12 +57,12 @@ nn <silent> <leader>vP :packadd vim-fugitive<bar>G push<cr>
 let g:EasyMotion_startofline = 0 " keep cursor colum JK motion
 map <Leader>j :packadd vim-easymotion<cr><Plug>(easymotion-j)
 map <Leader>k :packadd vim-easymotion<cr><Plug>(easymotion-k)
-" Codium
-let g:codeium_disable_bindings = 1
-imap <script><silent><nowait><expr> <c-f> codeium#Accept()
-imap <c-j>   <cmd>call codeium#CycleCompletions(1)<cr>
-imap <c-k>   <cmd>call codeium#CycleCompletions(-1)<cr>
-imap <c-x>   <cmd>call codeium#Clear()<cr>
+" Codium/windsurf
+" let g:codeium_disable_bindings = 1
+" imap <script><silent><nowait><expr> <c-f> codeium#Accept()
+" imap <c-j>   <cmd>call codeium#CycleCompletions(1)<cr>
+" imap <c-k>   <cmd>call codeium#CycleCompletions(-1)<cr>
+" imap <c-x>   <cmd>call codeium#Clear()<cr>
 
 " TERMINAL
 nn <silent> <leader><cr> <cmd>call termcwd#spGet()<cr>
@@ -119,7 +119,7 @@ fu! PackInit() abort
 	call minpac#add("tpope/vim-fugitive")
 	call minpac#add("prabirshrestha/vim-lsp")
 	call minpac#add("mattn/vim-lsp-settings")
-	call minpac#add("Exafunction/windsurf.vim")
+	" call minpac#add("Exafunction/windsurf.vim")
 	call minpac#add("tweekmonster/startuptime.vim")
 	call minpac#add("liuchengxu/vim-clap", {"do": ":call clap#installer#download_binary()", "type": "opt"})
 	call minpac#add("subnut/visualstar.vim")
