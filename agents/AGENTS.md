@@ -18,6 +18,14 @@ anything system-wide.
 Don't add AI attribution to commits or pull requests — no co-author lines, no
 "generated with" footers.
 
+## Actions outside this machine
+
+Never do anything other people can see without my explicit go-ahead first:
+creating or commenting on issues and pull requests, pushing, publishing,
+posting or sending messages. Stop and ask as its own short question, then wait
+for my answer — mentioning it inside a longer message does not count, and
+neither does approval I gave for something else.
+
 ## Branches and worktrees
 
 I set up my own workspace before starting. The current directory is already the
