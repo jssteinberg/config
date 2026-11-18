@@ -1,0 +1,52 @@
+# CONFIG OPTIONS
+
+window-height = 40
+window-width = 140
+background-opacity = 0.95
+font-size = 14
+adjust-cell-height = 10%
+window-padding-x = 0
+window-padding-y = 0
+# Tab bar lives in the titlebar, no separate title row
+macos-titlebar-style = tabs
+# Fix non-US Mac keyboard layout: option composes characters
+macos-option-as-alt = false
+
+# KEY BINDINGS
+
+# Splits: no leader, hold cmd+ctrl and tap. Defaults that fit the same family:
+# cmd+ctrl+arrows resize, cmd+ctrl+= equalize, cmd+shift+enter zoom.
+keybind = super+ctrl+v=new_split:right
+keybind = super+ctrl+s=new_split:down
+keybind = super+ctrl+h=goto_split:left
+keybind = super+ctrl+l=goto_split:right
+keybind = super+ctrl+k=goto_split:up
+keybind = super+ctrl+j=goto_split:down
+
+# COLORS
+
+foreground = #e9f5e6
+background = #000000
+split-divider-color = #342c6d
+cursor-color = #80bc5c
+cursor-text = #000000
+selection-foreground = #ffffff
+selection-background = #985cbc
+
+palette = 0=#1a1636
+palette = 1=#bc675c
+palette = 2=#80bc5c
+palette = 3=#bc985c
+palette = 4=#5c80bc
+palette = 5=#685cbc
+palette = 6=#5cb1bc
+palette = 7=#afc5c7
+palette = 8=#7d78a1
+palette = 9=#d8a69f
+palette = 10=#add89f
+palette = 11=#d0d89f
+palette = 12=#9fb4d8
+palette = 13=#a69fd8
+palette = 14=#9fd1d8
+palette = 15=#e9f5e6
+palette = 136=#e1a138

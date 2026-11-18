@@ -36,6 +36,8 @@ nvim/lua/pack/.DS_Store
 !viebrc
 !wezterm/
 !wezterm/*
+!ghostty/
+!ghostty/*
 !_alacritty/
 !_alacritty/*
 !helix/
