@@ -37,6 +37,8 @@ config.keys = {
 	{ key = "+", mods = "SUPER",       action = wezterm.action.IncreaseFontSize },
 	{ key = "x", mods = "LEADER|CTRL", action = act.RotatePanes "Clockwise" },
 	{ key = "h", mods = "CMD",         action = wezterm.action.HideApplication },
+	-- Newline in prompt (e.g. Claude Code)
+	{ key = "Enter", mods = "SHIFT",   action = act.SendString "\x1b\r" },
 	-- option cmd h - hide all other windows
 	-- { key = "h", mods = "ALT|SUPER",   action = wezterm.action.HideOtherApplications },
 	{
