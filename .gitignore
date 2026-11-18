@@ -46,3 +46,6 @@ nvim/lua/pack/.DS_Store
 !opencode/*
 !agents/
 !agents/*
+!pi/
+!pi/*
+!pi/extensions/*
