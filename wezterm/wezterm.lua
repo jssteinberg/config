@@ -23,22 +23,30 @@ config.send_composed_key_when_left_alt_is_pressed = true
 config.leader = { key = "z", mods = "CTRL", timeout_milliseconds = 1000 }
 -- Key bindings
 config.keys = {
-	{ key = "p", mods = "SUPER|SHIFT", action = act.ActivateCommandPalette },
-	{ key = "C", mods = "SUPER",       action = act.CopyTo "ClipboardAndPrimarySelection" },
-	{ key = "V", mods = "SUPER",       action = act.PasteFrom "Clipboard" },
-	{ key = "f", mods = "SUPER|CTRL",  action = wezterm.action.ToggleFullScreen },
-	{ key = "v", mods = "LEADER|CTRL", action = wezterm.action.SplitPane { direction = "Right" } },
-	{ key = "s", mods = "LEADER|CTRL", action = wezterm.action.SplitPane { direction = "Down" } },
-	{ key = "h", mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Left", },
-	{ key = "l", mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Right", },
-	{ key = "k", mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Up", },
-	{ key = "j", mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Down", },
-	{ key = "-", mods = "SUPER",       action = wezterm.action.DecreaseFontSize },
-	{ key = "+", mods = "SUPER",       action = wezterm.action.IncreaseFontSize },
-	{ key = "x", mods = "LEADER|CTRL", action = act.RotatePanes "Clockwise" },
-	{ key = "h", mods = "CMD",         action = wezterm.action.HideApplication },
+	{ key = "p",     mods = "SUPER|SHIFT", action = act.ActivateCommandPalette },
+	{ key = "C",     mods = "SUPER",       action = act.CopyTo "ClipboardAndPrimarySelection" },
+	{ key = "V",     mods = "SUPER",       action = act.PasteFrom "Clipboard" },
+	{ key = "f",     mods = "SUPER|CTRL",  action = wezterm.action.ToggleFullScreen },
+	{ key = "v",     mods = "LEADER|CTRL", action = wezterm.action.SplitPane { direction = "Right" } },
+	{ key = "s",     mods = "LEADER|CTRL", action = wezterm.action.SplitPane { direction = "Down" } },
+	{ key = "h",     mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Left", },
+	{ key = "l",     mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Right", },
+	{ key = "k",     mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Up", },
+	{ key = "j",     mods = "LEADER|CTRL", action = act.ActivatePaneDirection "Down", },
+	{ key = "-",     mods = "SUPER",       action = wezterm.action.DecreaseFontSize },
+	{ key = "+",     mods = "SUPER",       action = wezterm.action.IncreaseFontSize },
+	{ key = "x",     mods = "LEADER|CTRL", action = act.RotatePanes "Clockwise" },
+	-- Same pane bindings without the leader (matches ghostty)
+	{ key = "v",     mods = "SUPER|CTRL",  action = act.SplitPane { direction = "Right" } },
+	{ key = "s",     mods = "SUPER|CTRL",  action = act.SplitPane { direction = "Down" } },
+	{ key = "h",     mods = "SUPER|CTRL",  action = act.ActivatePaneDirection "Left" },
+	{ key = "l",     mods = "SUPER|CTRL",  action = act.ActivatePaneDirection "Right" },
+	{ key = "k",     mods = "SUPER|CTRL",  action = act.ActivatePaneDirection "Up" },
+	{ key = "j",     mods = "SUPER|CTRL",  action = act.ActivatePaneDirection "Down" },
+	{ key = "x",     mods = "SUPER|CTRL",  action = act.RotatePanes "Clockwise" },
+	{ key = "h",     mods = "CMD",         action = wezterm.action.HideApplication },
 	-- Newline in prompt (e.g. Claude Code)
-	{ key = "Enter", mods = "SHIFT",   action = act.SendString "\x1b\r" },
+	{ key = "Enter", mods = "SHIFT",       action = act.SendString "\x1b\r" },
 	-- option cmd h - hide all other windows
 	-- { key = "h", mods = "ALT|SUPER",   action = wezterm.action.HideOtherApplications },
 	{
@@ -82,7 +90,7 @@ config.keys = {
 			end
 
 			-- Build nvim command with optional file argument
-			local nvim_cmd = "nvim -c 'colorscheme tokyonight'"
+			local nvim_cmd = "nvim -c 'colorscheme default'"
 			if nvim_file and nvim_file ~= "" then
 				nvim_cmd = nvim_cmd .. " " .. wezterm.shell_quote_arg(nvim_file)
 			end
