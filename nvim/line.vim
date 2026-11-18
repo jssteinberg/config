@@ -65,11 +65,11 @@ function! Hackline(status) abort
 		let l:line .= l:active ? "%#StatusLine# " : "%#LineNr# "
 		let l:line .= "%(%{split(getcwd(0), '/')[-1]} %)"
 		" Git
-		let l:line .= l:active ? "%#StatusLine#" : "%#LineNr#"
+		"let l:line .= l:active ? "%#StatusLine#" : "%#LineNr#"
 		let l:line .= "%(*%{hackline#git#branch()} %)"
 		let l:line .= "%(%{hackline#git#status()} %)"
 		" Reset
-		let l:line .= l:active ? "%#StatusLine# " : "%#LineNr# "
+		"let l:line .= l:active ? "%#StatusLine# " : "%#LineNr# "
 	endif
 	" File path
 	let l:line .= l:active ? "%#Italic#" : "%#Italic#"
@@ -90,7 +90,7 @@ function! Hackline(status) abort
 
 	" nvim LSP
 	if l:active && has("nvim")
-		let l:line .= hackline#ui#nvim_lsp#info(l:sep_s.l, ":Lsp…", " ", "/", l:sep.r)
+		let l:line .= hackline#ui#nvim_lsp#info(l:sep_s.l, ":Lsp…", "", "/", l:sep.r)
 	endif
 
 	" spelllang

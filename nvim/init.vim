@@ -19,6 +19,7 @@ set titlestring=vi%(\ %{split(getcwd(0),'/')[-1]}%)
 set title
 " Completion
 set completeopt=menuone,noselect,noinsert
+set wildmode=noselect:lastused,full " Cmdline autocompletion, see autocmd
 set shortmess+=c
 " Netrw
 let g:netrw_banner=0
@@ -61,25 +62,20 @@ augroup nvim_init
 	autocmd FocusGained,BufEnter * :checktime
 	" Open quickfix window when relevant
 	au QuickFixCmdPost [^l]* cwindow
+	" Cmdline autocompletion
+	autocmd CmdlineChanged : call wildtrigger()
 	" Highlight yanked text
 	autocmd TextYankPost * silent! lua vim.hl.on_yank { higroup='Search', timeout=125 }
 augroup END
 
 lua << EOF
-	-- Route vim.schedule errors through vim.notify instead of blocking messages
-	local orig_schedule = vim.schedule
-	vim.schedule = function(fn)
-		orig_schedule(function()
-			local ok, err = pcall(fn)
-			if not ok then
-				vim.notify(tostring(err), vim.log.levels.ERROR)
-			end
-		end)
-	end
-
-	require'options'.add_filetypes()
+	-- Messages without hit-enter prompts (experimental, see :h ui2)
+	require("vim._core.ui2").enable({})
+	require"options".add_filetypes()
 	require("config.lazy")
 	require("wezterm").setup()
+	-- Builtin :Undotree
+	vim.cmd.packadd("nvim.undotree")
 EOF
 
 " ZEN MODE

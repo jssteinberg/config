@@ -3,6 +3,7 @@ return {
 	event = "VeryLazy",
 	config = function()
 		require("which-key").add({
+			{ "<leader>a",  group = "Agent" },
 			{ "<leader>e",  group = "Explore" },
 			{ "<leader>v",  group = "Version/Git" },
 			{ "<leader>g",  group = "Grep" },

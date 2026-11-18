@@ -4,7 +4,6 @@ return {
 		-- event = "BufReadPre", -- or "VeryLazy" for lazy loading
 		config = function()
 			local conform = require("conform")
-			local notify_ok, notify = pcall(require, "notify")
 
 			conform.setup({
 				formatters_by_ft = {
@@ -23,29 +22,21 @@ return {
 				end,
 			})
 
-			local function show_notification(message, level)
-				if notify_ok then
-					notify(message, level, { title = "conform.nvim" })
-				else
-					print(message)
-				end
-			end
-
 			vim.api.nvim_create_user_command("FormatToggle", function(args)
 				local is_global = not args.bang
 				if is_global then
 					vim.g.disable_autoformat = not vim.g.disable_autoformat
 					if vim.g.disable_autoformat then
-						show_notification("Autoformat-on-save disabled globally", "info")
+						vim.notify("Autoformat-on-save disabled globally")
 					else
-						show_notification("Autoformat-on-save enabled globally", "info")
+						vim.notify("Autoformat-on-save enabled globally")
 					end
 				else
 					vim.b.disable_autoformat = not vim.b.disable_autoformat
 					if vim.b.disable_autoformat then
-						show_notification("Autoformat-on-save disabled for this buffer", "info")
+						vim.notify("Autoformat-on-save disabled for this buffer")
 					else
-						show_notification("Autoformat-on-save enabled for this buffer", "info")
+						vim.notify("Autoformat-on-save enabled for this buffer")
 					end
 				end
 			end, {

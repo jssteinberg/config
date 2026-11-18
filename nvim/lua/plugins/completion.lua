@@ -1,20 +1,4 @@
 return {
-	-- AI code completion
-	-- codeium
-	-- {
-	-- 	"Exafunction/windsurf.vim",
-	-- 	event = "VeryLazy",
-	-- 	cmd = "CodeiumChat",
-	-- 	config = function()
-	-- 		vim.g.codeium_disable_bindings = 1
-	-- 		vim.keymap.set("i", "<c-f>", function() return vim.fn["codeium#Accept"]() end, { expr = true, silent = true })
-	-- 		vim.keymap.set("i", "<c-j>", function() return vim.fn["codeium#CycleCompletions"](1) end,
-	-- 			{ expr = true, silent = true })
-	-- 		vim.keymap.set("i", "<c-k>", function() return vim.fn["codeium#CycleCompletions"](-1) end,
-	-- 			{ expr = true, silent = true })
-	-- 		vim.keymap.set("i", "<c-x>", function() return vim.fn["codeium#Clear"]() end, { expr = true, silent = true })
-	-- 	end
-	-- },
 	-- Completion menu
 	{
 		"saghen/blink.cmp",
@@ -39,7 +23,9 @@ return {
 				}
 			},
 			sources = {
+				per_filetype = { lua = { inherit_defaults = true, "lazydev" } },
 				providers = {
+					lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
 					-- Reset fallback to always show buffer completion, defaults to `{ 'buffer' }`
 					lsp = { fallbacks = {} }
 				}

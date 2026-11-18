@@ -15,8 +15,6 @@ return {
 	{ "tpope/vim-surround" },
 	-- Extend `.` repeat
 	{ "tpope/vim-repeat" },
-	-- Visual undo tree
-	{ "mbbill/undotree",       cmd = "UndotreeToggle" },
 	-- Statusline
 	{
 		"jssteinberg/hackline.vim",

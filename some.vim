@@ -219,7 +219,6 @@ set splitright
 set timeoutlen=750 " Timeout for keymaps
 set updatetime=100
 set copyindent
-
 let &ts=g:conf_iw | let &sw=g:conf_iw " indent size
 let &scrolloff=g:conf_so " Keep cursor off from top/bottom
 

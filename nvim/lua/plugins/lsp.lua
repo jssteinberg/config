@@ -37,6 +37,10 @@ return {
 			end)
 			require("mason-lspconfig").setup({
 				automatic_enable = true,
+				ensure_installed = {
+					"astro", "copilot", "cssls", "css_variables", "eslint", "jsonls", "lua_ls",
+					"pyright", "svelte", "tailwindcss", "ts_ls", "vimls", "vue_ls",
+				},
 			})
 
 			-- On attach
@@ -99,20 +103,23 @@ return {
 			map("n", "gD", vim.lsp.buf.declaration)
 			map("n", "gq", function() vim.lsp.buf.format({ async = false }) end)
 			map("x", "gq", function() vim.lsp.buf.format({ async = true }) end)
-			local diag_float_id
-			local function diag_jump(count)
-				if diag_float_id and vim.api.nvim_win_is_valid(diag_float_id) then
-					vim.api.nvim_win_close(diag_float_id, true)
-				end
-				vim.diagnostic.jump({ count = count })
-				vim.schedule(function()
-					local _, win = vim.diagnostic.open_float({ focus = false })
-					diag_float_id = win
-				end)
-			end
-			map("n", "<c-j>", function() diag_jump(1) end)
-			map("n", "<c-k>", function() diag_jump(-1) end)
-			map("n", "<leader>a", vim.lsp.buf.code_action)
+			vim.diagnostic.config({
+				jump = { on_jump = function() vim.diagnostic.open_float({ focus = false }) end },
+			})
+			map("n", "<c-j>", function() vim.diagnostic.jump({ count = 1 }) end)
+			map("n", "<c-k>", function() vim.diagnostic.jump({ count = -1 }) end)
+			map("n", "<leader>la", vim.lsp.buf.code_action)
+
+			-- Rename paired tags together
+			vim.lsp.linked_editing_range.enable()
+
+			-- Inline (ghost text) completion, needs a server that provides it
+			vim.lsp.inline_completion.enable()
+			map("i", "<c-f>", function()
+				if not vim.lsp.inline_completion.get() then return "<c-f>" end
+			end, { expr = true })
+			map("i", "<c-j>", function() vim.lsp.inline_completion.select({ count = 1 }) end)
+			map("i", "<c-k>", function() vim.lsp.inline_completion.select({ count = -1 }) end)
 		end,
 	},
 }
