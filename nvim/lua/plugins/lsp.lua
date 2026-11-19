@@ -5,18 +5,6 @@ return {
 		dependencies = "neovim/nvim-lspconfig",
 		event = "VeryLazy",
 	},
-	-- ESLint
-	-- {
-	-- 	"esmuellert/nvim-eslint",
-	-- 	ft = {
-	-- 		"javascript",
-	-- 		"typescript",
-	-- 		"javascriptreact",
-	-- 		"typescriptreact",
-	-- 		"svelte",
-	-- 		"astro",
-	-- 	},
-	-- },
 	-- Base LSP config
 	{
 		"mason-org/mason-lspconfig.nvim",
