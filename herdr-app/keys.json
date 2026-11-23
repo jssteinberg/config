@@ -2,7 +2,6 @@
   "global": {
     "cmd-q": "app.quit",
     "cmd-h": "app.hide",
-    "cmd-alt-h": "app.hide_others",
     "cmd-m": "window.minimize",
     "cmd-t": "tab.new",
     "cmd-w": "tab.close",
@@ -82,7 +81,12 @@
       "args": {
         "pages": 1
       }
-    }
+    },
+    "cmd-alt-shift-h": "app.hide_others",
+    "cmd-alt-h": "pane.go:left",
+    "cmd-alt-j": "pane.go:down",
+    "cmd-alt-k": "pane.go:up",
+    "cmd-alt-l": "pane.go:right"
   },
   "terminal": {
     "cmd-f": "terminal.search",
