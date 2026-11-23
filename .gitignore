@@ -54,3 +54,5 @@ nvim/lua/pack/.DS_Store
 !herdr-app/settings.json
 !herdr-app/themes/
 !herdr-app/themes/nightcool.json
+!herdr-app/layouts/
+!herdr-app/layouts/johan.json
