@@ -49,3 +49,8 @@ nvim/lua/pack/.DS_Store
 !pi/
 !pi/*
 !pi/extensions/*
+!herdr-app/
+!herdr-app/keys.json
+!herdr-app/settings.json
+!herdr-app/themes/
+!herdr-app/themes/nightcool.json
