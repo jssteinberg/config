@@ -132,6 +132,31 @@ config.keys = {
 	},
 }
 
+-- SESSION
+
+-- Mux server keeps windows, tabs, panes and their processes alive when the GUI quits
+config.unix_domains = { { name = "unix" } }
+config.default_gui_startup_args = { "connect", "unix" }
+
+-- Resurrect saves the layout to disk, so it can be rebuilt when the mux server
+-- starts with no session alive (e.g. after a reboot)
+local resurrect = wezterm.plugin.require "https://github.com/MLFlexer/resurrect.wezterm"
+
+wezterm.on("resurrect.state_manager.periodic_save.finished", function()
+	resurrect.state_manager.write_current_state(wezterm.mux.get_active_workspace(), "workspace")
+end)
+
+-- Save and restore only in the mux server (no gui module there), as it owns the
+-- panes. The timer is scheduled here and not in mux-startup, since timers are
+-- dropped when the config is reloaded.
+if not wezterm.gui then
+	resurrect.state_manager.periodic_save { interval_seconds = 5 * 60, save_workspaces = true }
+end
+
+wezterm.on("mux-startup", function()
+	resurrect.state_manager.resurrect_on_gui_startup()
+end)
+
 -- COLORS
 
 config.colors = {
