@@ -88,7 +88,8 @@
     "cmd-alt-h": "app.hide_others",
     "cmd-alt-l": "layout.switch",
     "cmd-j": "space.next",
-    "cmd-k": "space.prev"
+    "cmd-k": "space.prev",
+    "cmd-alt-f": "johan-status.fullscreen"
   },
   "terminal": {
     "cmd-f": "terminal.search",

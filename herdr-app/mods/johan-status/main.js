@@ -4,13 +4,15 @@ import { spaces, agents, theme, run, window, keys, nextCommand } from "herdr";
 
 export default class WorkspaceStatus extends View {
   // Remembers the space shown before the current one, so the
-  // "johan-status.last_space" key command can jump back to it.
+  // "johan-status.last_space" key command can jump back to it. Also handles
+  // "johan-status.fullscreen": native fullscreen, which Herdr has no command for.
   init(_props, cx) {
     this.current = null;
     this.last = null;
     cx.spawn(async () => {
       for (;;) {
         const c = await nextCommand();
+        if (c === "fullscreen") globalThis.window.toggle_fullscreen();
         if (c === "last_space" && this.last && spaces().some(s => s.id === this.last)) run("space.select", { id: this.last });
       }
     });
