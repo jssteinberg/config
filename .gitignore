@@ -61,3 +61,6 @@ nvim/lua/pack/.DS_Store
 !herdr-app/mods/johan-status/main.js
 !herdr-app/mods/johan-status/mod.json
 !herdr-app/mods/johan-status/jsconfig.json
+!herdr-app/mods/johan-*/
+!herdr-app/mods/johan-*/*
+herdr-app/mods/*/gpui-kit.d.ts
