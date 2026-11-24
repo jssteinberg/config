@@ -114,8 +114,8 @@
                     "color": "accent"
                   },
                   "radius": 10,
-                  "gap": 8,
-                  "lone": true
+                  "gap": 4,
+                  "lone": false
                 }
               }
             },
@@ -153,8 +153,8 @@
               "hidden": true
             }
           ],
-          "padding": 8,
-          "gap": 8
+          "padding": 3,
+          "gap": 3
         },
         {
           "id": "status",
@@ -173,7 +173,7 @@
   "background": "canvas",
   "terminal_padding": [
     2,
-    4
+    0
   ],
   "divider": {
     "width": 1,

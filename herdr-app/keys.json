@@ -13,7 +13,6 @@
     "cmd-alt-[": "space.prev",
     "cmd-]": "agent.next",
     "cmd-[": "agent.prev",
-    "cmd-shift-l": "layout.switch",
     "cmd-n": "space.new",
     "cmd-p": "mod.open:picker",
     "cmd-shift-p": "app.palette",
@@ -82,11 +81,12 @@
         "pages": 1
       }
     },
-    "cmd-alt-shift-h": "app.hide_others",
-    "cmd-alt-h": "pane.go:left",
-    "cmd-alt-j": "pane.go:down",
-    "cmd-alt-k": "pane.go:up",
-    "cmd-alt-l": "pane.go:right"
+    "cmd-shift-h": "pane.go:left",
+    "cmd-shift-j": "pane.go:down",
+    "cmd-shift-k": "pane.go:up",
+    "cmd-shift-l": "pane.go:right",
+    "cmd-alt-h": "app.hide_others",
+    "cmd-alt-l": "layout.switch"
   },
   "terminal": {
     "cmd-f": "terminal.search",
