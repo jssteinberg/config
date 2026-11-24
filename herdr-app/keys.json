@@ -54,7 +54,7 @@
     "ctrl-7": "tab.select:7",
     "ctrl-8": "tab.select:8",
     "ctrl-9": "tab.select:9",
-    "cmd-l": "tab.prev",
+    "cmd-l": "johan-status.last_space",
     "cmd-shift-v": "pane.split:right",
     "cmd-shift-s": "pane.split:down",
     "cmd-shift-u": {
@@ -86,7 +86,9 @@
     "cmd-shift-k": "pane.go:up",
     "cmd-shift-l": "pane.go:right",
     "cmd-alt-h": "app.hide_others",
-    "cmd-alt-l": "layout.switch"
+    "cmd-alt-l": "layout.switch",
+    "cmd-j": "space.next",
+    "cmd-k": "space.prev"
   },
   "terminal": {
     "cmd-f": "terminal.search",

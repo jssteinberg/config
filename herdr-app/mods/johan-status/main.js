@@ -1,8 +1,27 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, agents, theme, run, window, keys } from "herdr";
+import { spaces, agents, theme, run, window, keys, nextCommand } from "herdr";
 
 export default class WorkspaceStatus extends View {
+  // Remembers the space shown before the current one, so the
+  // "johan-status.last_space" key command can jump back to it.
+  init(_props, cx) {
+    this.current = null;
+    this.last = null;
+    cx.spawn(async () => {
+      for (;;) {
+        const c = await nextCommand();
+        if (c === "last_space" && this.last && spaces().some(s => s.id === this.last)) run("space.select", { id: this.last });
+      }
+    });
+  }
+
+  track(space) {
+    if (!space || space.id === this.current) return;
+    this.last = this.current;
+    this.current = space.id;
+  }
+
   // The palette key as actually bound, not a hardcoded one; without a
   // binding the hint stays useful ("commands") instead of lying.
   hint(t) {
@@ -18,6 +37,7 @@ export default class WorkspaceStatus extends View {
     const t = theme();
     const all = spaces();
     const space = all.find(s => s.active);
+    this.track(space);
     const list = agents();
     const here = space ? list.filter(a => a.space === space.id) : [];
     const blocked = list.filter(a => a.status === "blocked");

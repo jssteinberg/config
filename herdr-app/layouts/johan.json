@@ -107,7 +107,7 @@
                   "background": "background",
                   "border": {
                     "width": 1,
-                    "color": "border"
+                    "color": "#00000000"
                   },
                   "focus": {
                     "width": 1,
