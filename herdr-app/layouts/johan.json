@@ -82,7 +82,7 @@
             "mod": "johan-tabs"
           },
           "size": {
-            "px": 42
+            "px": 32
           },
           "window_drag": true
         },
@@ -111,7 +111,7 @@
                   },
                   "focus": {
                     "width": 1,
-                    "color": "accent"
+                    "color": "#00000000"
                   },
                   "radius": 0,
                   "gap": 4,

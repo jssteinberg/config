@@ -46,7 +46,7 @@ export default class WorkspaceStatus extends View {
     const needs = blocked.length;
     const label = (icon, text) => h_flex().gap(6).items_center().child(svg(`mods/workspace-chrome/${icon}.svg`).size(13)).child(text);
     const count = `${here.length} ${here.length === 1 ? "agent" : "agents"}` + (list.length !== here.length ? ` (${list.length} total)` : "");
-    return h_flex().size_full().px(14).gap(16).items_center().bg(t.chrome).border_t(1).border_color(t.border).text_size(11.8).text_color(t.muted)
+    return h_flex().size_full().px(14).gap(16).items_center().bg(t.chrome).text_size(11.8).text_color(t.muted)
       .child(label(space?.machine ? "server" : "monitor", space?.machine ?? "This computer"))
       .when(Boolean(space), el => el.child(label("layers", `${all.indexOf(space) + 1}  ${space.name}`).text_color(t.foreground)))
       .when(Boolean(space?.branch), el => el.child(label("branch", space.branch)))
