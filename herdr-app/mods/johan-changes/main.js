@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, nextCommand, run } from "herdr";
 
 function location() {
   const space = spaces().find((s) => s.active), f = focused();
@@ -35,18 +35,35 @@ function diffRows(lines) {
   let old = 0, next = 0;
   return lines.map((line) => {
     const match = /^@@ -(\d+)(?:,\d+)? \+(\d+)/.exec(line);
-    if (match) { old = +match[1]; next = +match[2]; return { kind: "@", text: line }; }
+    if (match) { old = +match[1]; next = +match[2]; return { kind: "@", at: next, text: line }; }
     const kind = line[0];
-    if (kind === "-") return { kind, number: old++, text: untab(line.slice(1)) || " " };
-    if (kind === "+") return { kind, number: next++, text: untab(line.slice(1)) || " " };
-    if (kind === " ") { old++; return { kind, number: next++, text: untab(line.slice(1)) || " " }; }
-    return { kind: "", text: line };
+    if (kind === "-") return { kind, number: old++, at: Math.max(1, next), text: untab(line.slice(1)) || " " };
+    if (kind === "+") return { kind, at: next, number: next++, text: untab(line.slice(1)) || " " };
+    if (kind === " ") { old++; return { kind, at: next, number: next++, text: untab(line.slice(1)) || " " }; }
+    return { kind: "", at: Math.max(1, next), text: line };
   });
 }
+
+const PATHS = 'PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"';
+// Sends keys ($2) to the nvim running in Herdr terminal $1: its process carries HC_TERMINAL_ID,
+// and its server socket is named after it (or after its --embed child).
+const FIND_NVIM = `${PATHS}
+for ui in $(ps axeww -o pid=,command= | awk -v id="HC_TERMINAL_ID=$1" '$2 ~ /(^|\\/)nvim$/ && (index($0, " " id " ") || substr($0, length($0) - length(id)) == " " id) { print $1 }'); do
+  for pid in $(pgrep -P "$ui" nvim) "$ui"; do
+    for s in "\${TMPDIR:-/tmp}"/nvim."$USER"/*/nvim."$pid".0; do [ -S "$s" ] && exec nvim --server "$s" --remote-send "$2"; done
+  done
+done
+exit 3`;
 
 export default class Changes extends View {
   init(_props, cx) {
     this.files = []; this.rows = []; this.longest = 0; this.gutterChars = 4; this.message = ""; this.handle = cx.focus_handle();
+    cx.spawn(async (cx) => {
+      for (;;) {
+        const c = await nextCommand();
+        if (c === "focus") { this.handle.focus(); cx.notify(); }
+      }
+    });
     this.input = InputState.new({ placeholder: "Commit message" });
     this.input.on("change", (_e, cx) => {
       const hadMessage = Boolean(this.message.trim());
@@ -189,12 +206,39 @@ export default class Changes extends View {
     cx.notify();
   }
 
+  // Opens the shown file at that line in nvim, beside its HEAD version (fugitive) when it has one
+  // and `plain` isn't set (an added line opens just the file).
+  // An nvim pane in the shown tab working in this repo gets it as a new vim tab; else a new Herdr tab.
+  edit(line, plain) {
+    const file = this.files.find((f) => f.path === this.open);
+    if (!file || !this.root || this.on || file.status === "D") return;
+    const root = this.root, at = line || 1, diff = !plain && this.hasHead && !file.fresh && file.status !== "A";
+    const f = focused(), inRepo = (cwd) => cwd === root || cwd?.startsWith(root + "/");
+    const editors = panes().filter((p) => p.tab === f?.tab && p.terminal && !p.terminal.includes("/") && p.program?.key === "nvim" && inRepo(p.cwd));
+    const editor = editors.find((p) => p.focused) ?? editors[0];
+    const fresh = async () => {
+      const space = spaces().find((s) => s.active)?.id;
+      if (!space) return;
+      const tab = `tbdiff${Date.now().toString(36)}`;
+      const nvim = ["/bin/zsh", "-lc", 'exec nvim "$@"', "nvim", `+${at}`, ...(diff ? ["-c", "Gvdiffsplit HEAD", "-c", "wincmd p"] : []), file.path];
+      const r = await exec("/bin/sh", ["-c", `${PATHS}; root=$1 space=$2 tab=$3; shift 3; exec hc run --json --bg --no-parent --cwd "$root" --label herdr.space="$space" --label herdr.tab="$tab" -- "$@"`, "hc", root, space, tab, ...nvim], { timeout: 10000 });
+      const address = r.code === 0 ? JSON.parse(r.stdout || "{}").address : null;
+      if (address) run("pane.focus", { terminal: address });
+    };
+    if (!editor) return void fresh().catch(() => {});
+    const escaped = `${root}/${file.path}`.replace(/[ \\%#|"']/g, "\\$&").replace(/</g, "<lt>");
+    const keys = `<C-\\><C-N>:tabedit +${at} ${escaped}<CR>` + (diff ? ":Gvdiffsplit HEAD<CR>:wincmd p<CR>" : "");
+    exec("/bin/sh", ["-c", FIND_NVIM, "editor", editor.terminal, keys], { timeout: 5000 })
+      .then((r) => { if (r.code === 0) run("pane.focus", { pane: editor.pane }); else return fresh(); })
+      .catch(() => {});
+  }
+
   gutter(size) { return Math.ceil(this.gutterChars * charWidth(size)) + 2; }
 
   diffRow({ kind, number, text }, t, size) {
     const height = rowHeight(size);
-    if (kind === "@") return div().w_full().px(12).h(height).flex_none().truncate().bg(t.raised).text_color(t.dim).child(text);
-    return h_flex().w_full().h(height).flex_none().gap(10).when(kind === "+", (e) => e.bg(t.ansi2 + "18")).when(kind === "-", (e) => e.bg(t.ansi1 + "18"))
+    if (kind === "@") return div().w_full().px(12).h(height).flex_none().truncate().bg(t.raised).text_color(t.dim).cursor_pointer().child(text);
+    return h_flex().w_full().h(height).flex_none().gap(10).cursor_pointer().hover((s) => s.bg(t.hover)).when(kind === "+", (e) => e.bg(t.ansi2 + "18")).when(kind === "-", (e) => e.bg(t.ansi1 + "18"))
       .child(div().w(this.gutter(size)).flex_none().text_right().text_color(t.dim).child(number === undefined ? "" : String(number)))
       .child(div().flex_1().min_w(0).truncate().child(text));
   }
@@ -203,12 +247,12 @@ export default class Changes extends View {
     if (key() !== this.context?.key) this.refresh(cx);
     const t = theme(), size = settings().font_size, add = this.files.reduce((n, f) => n + f.add, 0), del = this.files.reduce((n, f) => n + f.del, 0);
     const enabled = Boolean(this.message.trim() && this.root && !this.busy && !this.loading);
-    return v_flex().id("changes").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).border_1().border_color(this.handle.is_focused() ? t.accent : "#00000000").text_color(t.foreground).text_size(13).track_focus(this.handle)
+    return v_flex().id("changes").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).border_1().border_color("#00000000").text_color(t.foreground).text_size(13).track_focus(this.handle)
       .on_key_down((e, cx) => {
         if (e.key === "escape" && this.typing) { this.typing = false; this.handle.focus(); cx.stop_propagation(); cx.notify(); }
       })
-      .child(h_flex().h(42).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border)
-        .child(div().font_semibold().child("Changes"))
+      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(this.handle.is_focused() ? t.raised : t.background).text_size(12)
+        .child(div().font_medium().child("Changes"))
         .child(div().px(5).py(1).rounded(0).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
         .child(div().flex_1()).child(div().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().text_size(11).text_color(t.ansi1).child(`−${del}`)))
       // overflow_y_scrollbar() wraps the list, so its flex sizing never reached the panel's layout.
@@ -225,7 +269,9 @@ export default class Changes extends View {
       .child(div().flex_1().min_h(0).relative().font_family(settings().font_family ?? "JetBrains Mono").text_size(size)
         .child(div().id("changes-diff-x").size_full().overflow_x_scrollbar()
           .child(div().w_full().min_w(Math.max(300, this.longest * charWidth(size) + this.gutter(size) + 20)).h_full().child(v_virtual_list("changes-diff", this.rows.length, rowHeight(size), (i) => String(i),
-            (range) => this.rows.slice(range.start, range.end).map((row) => this.diffRow(row, t, size))).size_full())))
+            (range) => this.rows.slice(range.start, range.end).map((row) => this.diffRow(row, t, size)))
+            // Handlers can't go on the rows themselves: a virtual list takes one for all of them.
+            .on_item_click((key) => { const row = this.rows[Number(key)]; if (row) this.edit(row.at, row.kind === "+"); }).size_full())))
         .child(Scrollbar.vertical("changes-diff").viewport_from_layout().absolute().inset_0())
         .when(!this.open && this.files.length > 0, (e) => e.child(div().absolute().top(6).px(12).text_size(11).text_color(t.dim).child("Select a file to view its changes"))))
       .when(Boolean(this.note), (e) => e.child(div().px(10).pb(8).text_size(11).text_color(t.ansi1).child(this.note)))
