@@ -36,3 +36,17 @@ So: don't create branches, don't create worktrees, don't switch branches, and
 don't suggest branching off before making changes. Work in the current
 checkout. If the branch genuinely looks wrong for the task, say so and ask —
 don't move me somewhere else on your own.
+
+## Dev servers in Herdr
+
+When `HC_TERMINAL_ID` is set (running inside Herdr), start long-running
+processes (dev servers, watchers) as a visible pane in my tab instead of a
+background task:
+
+    hc get "$HC_TERMINAL_ID" --json   # read labels herdr.space and herdr.tab
+    hc run --bg --no-parent --name <project>-dev --cwd <dir> \
+      --label herdr.space=<space> --label herdr.tab=<tab> -- pnpm dev
+
+Read its output with `hc read <name>`, wait for readiness with
+`hc wait <name> --output "ready"`, and stop it with `hc kill <name>`.
+Before starting one, check `hc ls` for a server already running for that project.
