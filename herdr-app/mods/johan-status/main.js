@@ -6,14 +6,19 @@ export default class WorkspaceStatus extends View {
   // Remembers the space shown before the current one, so the
   // "johan-status.last_space" key command can jump back to it. Also handles
   // "johan-status.fullscreen": native fullscreen, which Herdr has no command for.
+  // Likewise remembers each space's previously selected tab for
+  // "johan-status.last_tab" (falls back to tab.prev when there is none).
   init(_props, cx) {
     this.current = null;
     this.last = null;
+    this.tabNow = new Map();
+    this.tabLast = new Map();
     cx.spawn(async () => {
       for (;;) {
         const c = await nextCommand();
         if (c === "fullscreen") globalThis.window.toggle_fullscreen();
         if (c === "last_space" && this.last && spaces().some(s => s.id === this.last)) run("space.select", { id: this.last });
+        if (c === "last_tab") this.lastTab();
       }
     });
   }
@@ -22,6 +27,24 @@ export default class WorkspaceStatus extends View {
     if (!space || space.id === this.current) return;
     this.last = this.current;
     this.current = space.id;
+  }
+
+  trackTabs(all) {
+    for (const s of all) {
+      const tab = s.tabs.find(t => t.active);
+      if (!tab || tab.id === this.tabNow.get(s.id)) continue;
+      if (this.tabNow.has(s.id)) this.tabLast.set(s.id, this.tabNow.get(s.id));
+      this.tabNow.set(s.id, tab.id);
+    }
+  }
+
+  lastTab() {
+    const space = spaces().find(s => s.active);
+    if (!space) return;
+    const id = this.tabLast.get(space.id);
+    const tab = id && space.tabs.find(t => t.id === id && !t.active);
+    if (tab) run("tab.select", { id: tab.id });
+    else run("tab.prev");
   }
 
   // The palette key as actually bound, not a hardcoded one; without a
@@ -40,6 +63,7 @@ export default class WorkspaceStatus extends View {
     const all = spaces();
     const space = all.find(s => s.active);
     this.track(space);
+    this.trackTabs(all);
     const list = agents();
     const here = space ? list.filter(a => a.space === space.id) : [];
     const blocked = list.filter(a => a.status === "blocked");

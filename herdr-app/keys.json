@@ -86,7 +86,7 @@
     "cmd-shift-k": "pane.go:up",
     "cmd-shift-l": "pane.go:right",
     "cmd-alt-h": "app.hide_others",
-    "cmd-alt-l": "layout.switch",
+    "cmd-ctrl-l": "johan-status.last_tab",
     "cmd-j": "space.next",
     "cmd-k": "space.prev",
     "cmd-alt-f": "johan-status.fullscreen"
