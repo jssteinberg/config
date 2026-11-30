@@ -179,8 +179,9 @@ export default class Files extends View {
         .when(focused && path === this.sel, el => el.bg(t.selected)).hover(s => s.bg(t.hover))
         .on_click((_e, cx) => { this.sel = path; entry.dir ? this.toggle(path, cx) : this.show(path, cx); })
         .child(entry.dir ? svg(`mods/johan-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
-        .child(svg(`mods/johan-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
-        .child(div().flex_1().min_w(0).truncate().child(entry.name))
+        // nvim nightcool_org: Directory is bold blue, files take NeoTree's String green.
+        .child(svg(`mods/johan-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(entry.dir ? t.ansi4 : t.muted))
+        .child(div().flex_1().min_w(0).truncate().text_color(entry.dir ? t.ansi4 : t.ansi10).when(entry.dir, el => el.font_bold()).child(entry.name))
         .when(Boolean(mark), el => el.child(div().text_size(11).text_color(mark === "A" ? t.ansi2 : mark === "D" || mark === "U" ? t.ansi1 : t.blocked).child(mark)));
     });
   }
@@ -231,11 +232,11 @@ export default class Files extends View {
     if (key() !== this.context?.key) this.refresh(cx);
     const t = theme();
     const font = this.code ? settings() : null;
-    return v_flex().id("files").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).border_1().border_color("#00000000").text_color(t.foreground).text_size(13).track_focus(this.handle)
+    return v_flex().id("files").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).text_color(t.foreground).text_size(13).track_focus(this.handle)
       .on_key_down((e, cx) => this.key(e, cx))
-      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(this.handle.is_focused() ? t.raised : t.background).text_size(12)
+      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(this.handle.is_focused() ? t.ansi0 : t.ansi0 + "80").text_size(12)
         .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => { this.sel = this.file; this.show(null); cx.notify(); }).child("←")))
-        .child(div().font_medium().child("Files"))
+        .child(div().text_color(this.handle.is_focused() ? t.ansi13 : t.ansi8).when(this.handle.is_focused(), el => el.font_bold()).child("Files"))
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(this.file ?? this.root?.split(/[\\/]/).pop() ?? "")))
       .when(!this.file, el => el.child(v_flex().id("files-tree").flex_1().min_h(0).overflow_y_scrollbar().track_scroll(this.scroll).p(6).children(this.rows(this.visible(), t))
         .when(Boolean(this.error) || !this.entries.get("")?.length, el => el.child(div().p(8).text_size(12).text_color(t.dim).child(this.error || (this.loading ? "Loading files…" : this.root ? "No files" : "No folder"))))

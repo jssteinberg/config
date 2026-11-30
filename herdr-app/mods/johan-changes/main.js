@@ -247,12 +247,12 @@ export default class Changes extends View {
     if (key() !== this.context?.key) this.refresh(cx);
     const t = theme(), size = settings().font_size, add = this.files.reduce((n, f) => n + f.add, 0), del = this.files.reduce((n, f) => n + f.del, 0);
     const enabled = Boolean(this.message.trim() && this.root && !this.busy && !this.loading);
-    return v_flex().id("changes").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).border_1().border_color("#00000000").text_color(t.foreground).text_size(13).track_focus(this.handle)
+    return v_flex().id("changes").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).text_color(t.foreground).text_size(13).track_focus(this.handle)
       .on_key_down((e, cx) => {
         if (e.key === "escape" && this.typing) { this.typing = false; this.handle.focus(); cx.stop_propagation(); cx.notify(); }
       })
-      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(this.handle.is_focused() ? t.raised : t.background).text_size(12)
-        .child(div().font_medium().child("Changes"))
+      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(this.handle.is_focused() ? t.ansi0 : t.ansi0 + "80").text_size(12)
+        .child(div().text_color(this.handle.is_focused() ? t.ansi13 : t.ansi8).when(this.handle.is_focused(), el => el.font_bold()).child("Changes"))
         .child(div().px(5).py(1).rounded(0).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
         .child(div().flex_1()).child(div().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().text_size(11).text_color(t.ansi1).child(`−${del}`)))
       // overflow_y_scrollbar() wraps the list, so its flex sizing never reached the panel's layout.

@@ -47,7 +47,11 @@
               },
               "min": 90
             }
-          ]
+          ],
+          "divider": {
+            "width": 1,
+            "color": "ansi0"
+          }
         },
         {
           "id": "sidebar-footer",
@@ -106,16 +110,16 @@
                   },
                   "background": "background",
                   "border": {
-                    "width": 1,
+                    "width": 0,
                     "color": "#00000000"
                   },
                   "focus": {
-                    "width": 1,
+                    "width": 0,
                     "color": "#00000000"
                   },
                   "radius": 0,
-                  "gap": 4,
-                  "lone": false
+                  "gap": 0,
+                  "lone": true
                 }
               }
             },
@@ -153,8 +157,8 @@
               "hidden": true
             }
           ],
-          "padding": 3,
-          "gap": 3
+          "padding": 0,
+          "gap": 1
         },
         {
           "id": "status",
@@ -176,12 +180,17 @@
     0
   ],
   "divider": {
-    "width": 1,
-    "color": "border"
+    "width": 0,
+    "color": "ansi0"
   },
   "titlebar": "none",
   "traffic_lights": [
     12,
     16
-  ]
+  ],
+  "colors": {
+    "canvas": "#1a1636",
+    "chrome": "#000000",
+    "selected": "#1a1636"
+  }
 }
