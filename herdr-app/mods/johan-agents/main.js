@@ -427,7 +427,8 @@ export default class Agents extends View {
       .when(!collapsed, (el) =>
         el.child(
           h_flex()
-            .px(16)
+            .pl(8)
+            .pr(16)
             .h(41)
             .pt(14)
             .pb(5)

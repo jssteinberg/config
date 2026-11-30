@@ -205,6 +205,7 @@ endfunction
 " OPTIONS
 
 set hidden " Unsaved files can be 'hidden'
+set confirm " Ask to save on :q instead of failing with E37
 set sessionoptions=curdir,folds,help,tabpages,folds,blank,localoptions
 set noswapfile " No swap files, but undo files (requires `undodir` in Vim)
 set nofoldenable foldmethod=indent " Toggle fold on indent
