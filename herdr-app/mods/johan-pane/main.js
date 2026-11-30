@@ -70,12 +70,12 @@ export default class Pane extends View {
       .px(10)
       .gap(8)
       .items_center()
-      .bg(p.focused ? t.ansi0 : t.ansi0 + "80")
+      .bg(t.background).border_t(1).border_color(p.focused ? t.ansi5 : t.ansi0)
       .text_size(12)
       .on_hover((hovered, cx) => { this.hovered = hovered; cx.notify(); })
       .on_click(() => run("pane.focus", { pane }))
       .when(Boolean(pic), (el) => el.child(pic))
-      // nvim nightcool_org WinBar / WinBarNC (with its backgrounds): the tab chips' fills, the focused title bold lavender, others muted.
+      // nvim nightcool_org WinBar / WinBarNC: no fill, a top rule (purple when focused), the focused title bold lavender, others muted.
       .child(div().flex_none().truncate().max_w(260).text_color(p.focused ? t.ansi13 : t.ansi8).when(p.focused, el => el.font_bold()).child(name))
       .child(div().flex_1().truncate().text_color(t.dim).child(folder(p.cwd)))
       .when(st === "working", el => el.child(svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
