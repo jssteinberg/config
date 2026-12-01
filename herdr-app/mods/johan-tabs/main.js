@@ -109,7 +109,7 @@ export default class Tabs extends View {
         // A rename or status dot on this or an earlier tab can push the active one out.
         .when(i <= active, el => el.on_size_change((_size, cx) => { this.scroll.scroll_to_item(active); cx.notify(); }))
         // nvim nightcool_org TabLineSel: only the active tab gets a fill; the rest sit on the bar, no borders.
-        .bg(c.active ? t.ansi0 : t.background).text_color(c.active ? t.foreground : t.ansi8).when(c.active, el => el.font_semibold())
+        .bg(c.active ? t.selected : t.background).text_color(c.active ? t.foreground : t.ansi8).when(c.active, el => el.font_semibold())
         .hover(s => s.bg(t.hover))
         .on_mouse_down("left", (e, cx) => { cx.stop_propagation(); this.pressed = i; if (e.click_count === 2) run("tab.rename", { id: c.id }); })
         .on_mouse_up("left", () => {
@@ -135,7 +135,7 @@ export default class Tabs extends View {
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
       return h_flex().id(`panel-${id}`).h(26).px(8).gap(5).flex_none().items_center().rounded(0)
-        .text_size(12).bg(on ? t.ansi0 : t.background).text_color(on ? t.foreground : t.ansi8)
+        .text_size(12).bg(on ? t.selected : t.background).text_color(on ? t.foreground : t.ansi8)
         .hover(s => s.bg(t.hover)).on_mouse_down("left", stop)
         .on_click(() => {
           if (on) run("layout.hide", { id: "panel" });

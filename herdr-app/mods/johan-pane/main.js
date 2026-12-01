@@ -70,7 +70,7 @@ export default class Pane extends View {
       .px(10)
       .gap(8)
       .items_center()
-      .bg(t.background).border_t(1).border_color(p.focused ? t.ansi5 : t.ansi0)
+      .bg(t.background).border_t(1).border_color(p.focused ? t.ansi5 : t.border)
       .text_size(12)
       .on_hover((hovered, cx) => { this.hovered = hovered; cx.notify(); })
       .on_click(() => run("pane.focus", { pane }))

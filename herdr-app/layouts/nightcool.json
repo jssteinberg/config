@@ -50,7 +50,7 @@
           ],
           "divider": {
             "width": 1,
-            "color": "ansi0"
+            "color": "border"
           }
         },
         {
@@ -181,16 +181,15 @@
   ],
   "divider": {
     "width": 0,
-    "color": "ansi0"
+    "color": "border"
   },
   "titlebar": "none",
   "traffic_lights": [
     12,
     16
   ],
-  "colors": {
-    "canvas": "#1a1636",
-    "chrome": "#000000",
-    "selected": "#1a1636"
+  "theme": {
+    "light": "neovim-light",
+    "dark": "nightcool"
   }
 }

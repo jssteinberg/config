@@ -234,7 +234,7 @@ export default class Files extends View {
     const font = this.code ? settings() : null;
     return v_flex().id("files").size_full().min_h(0).rounded(0).overflow_hidden().bg(t.background).text_color(t.foreground).text_size(13).track_focus(this.handle)
       .on_key_down((e, cx) => this.key(e, cx))
-      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(t.background).border_t(1).border_color(this.handle.is_focused() ? t.ansi5 : t.ansi0).text_size(12)
+      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(t.background).border_t(1).border_color(this.handle.is_focused() ? t.ansi5 : t.border).text_size(12)
         .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => { this.sel = this.file; this.show(null); cx.notify(); }).child("←")))
         .child(div().text_color(this.handle.is_focused() ? t.ansi13 : t.ansi8).when(this.handle.is_focused(), el => el.font_bold()).child("Files"))
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(this.file ?? this.root?.split(/[\\/]/).pop() ?? "")))

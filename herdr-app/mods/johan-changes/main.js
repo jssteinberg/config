@@ -251,7 +251,7 @@ export default class Changes extends View {
       .on_key_down((e, cx) => {
         if (e.key === "escape" && this.typing) { this.typing = false; this.handle.focus(); cx.stop_propagation(); cx.notify(); }
       })
-      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(t.background).border_t(1).border_color(this.handle.is_focused() ? t.ansi5 : t.ansi0).text_size(12)
+      .child(h_flex().h(30).flex_none().px(10).gap(8).items_center().bg(t.background).border_t(1).border_color(this.handle.is_focused() ? t.ansi5 : t.border).text_size(12)
         .child(div().text_color(this.handle.is_focused() ? t.ansi13 : t.ansi8).when(this.handle.is_focused(), el => el.font_bold()).child("Changes"))
         .child(div().px(5).py(1).rounded(0).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
         .child(div().flex_1()).child(div().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().text_size(11).text_color(t.ansi1).child(`−${del}`)))

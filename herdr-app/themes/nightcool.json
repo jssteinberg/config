@@ -20,5 +20,11 @@
     "#a69fd8",
     "#9fd1d8",
     "#e9f5e6"
-  ]
+  ],
+  "colors": {
+    "canvas": "#1a1636",
+    "chrome": "#000000",
+    "selected": "#1a1636",
+    "border": "#1a1636"
+  }
 }
