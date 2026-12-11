@@ -9,7 +9,12 @@ let g:nightcool_bg = "transparent"
 let g:nightcool_statusline = "transparent"
 let g:nightcool_bgs = v:false
 let g:nightcool_comments="bright"
-colo nightcool_org
+"colo nightcool_org
+" Follow the terminal's light/dark (Neovim sets 'background' from it, also live in Herdr)
+augroup follow_background
+  autocmd!
+  autocmd OptionSet background execute 'colorscheme ' . (&background ==# 'light' ? 'default' : 'default')
+augroup END
 " OPTIONS
 set clipboard+=unnamedplus
 set undofile

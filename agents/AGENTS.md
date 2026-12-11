@@ -50,3 +50,23 @@ background task:
 Read its output with `hc read <name>`, wait for readiness with
 `hc wait <name> --output "ready"`, and stop it with `hc kill <name>`.
 Before starting one, check `hc ls` for a server already running for that project.
+
+## UU (universell utforming)
+
+"UU" is the Norwegian term for universal design, which here means accessibility.
+When I mention UU, I want the work checked or done so that people with
+disabilities can use it: screen readers, keyboard only, zoom, low vision and
+colour blindness. Norwegian law requires websites and apps to meet WCAG 2.1 (in
+practice level AA), and Uutilsynet supervises this
+(https://www.uutilsynet.no/veiledning/veiledning/704). In concrete terms:
+
+- Use semantic HTML and native elements first; use ARIA only where needed.
+- Everything works with the keyboard, focus is visible, and the focus order is logical.
+- Images and icons have text alternatives, and every form field has a label.
+- Text and UI meet the contrast requirements, and information is never shown
+  by colour alone.
+- Content still works at 200% zoom and 320px width with no horizontal scrolling.
+- Respect `prefers-reduced-motion`, and set `lang` on the page.
+
+When reviewing for UU, name the WCAG success criterion (e.g. 1.4.3) for each
+finding.

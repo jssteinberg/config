@@ -1,6 +1,6 @@
 {
   "background": "#000000",
-  "foreground": "#afc5c7",
+  "foreground": "#b2afc7",
   "selection": "#985cbc",
   "cursor": "#80bc5c",
   "ansi": [
@@ -25,6 +25,12 @@
     "canvas": "#1a1636",
     "chrome": "#000000",
     "selected": "#1a1636",
-    "border": "#1a1636"
+    "border": "#1a1636",
+    "foreground": "#d0dcd9",
+    "muted": "#9db0b2",
+    "dim": "#7d78a1",
+    "hover": "#0c0a19",
+    "raised": "#1a1636",
+    "accent": "#a69fd8"
   }
 }

@@ -13,5 +13,6 @@
   "telemetry": false,
   "pane_scrollbars": false,
   "minimum_contrast": 1,
+  "appearance": "dark",
   "theme": "nightcool"
 }

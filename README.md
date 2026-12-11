@@ -15,6 +15,15 @@ set -Ux RIPGREP_CONFIG_PATH ~/.config/ripgreprc
 ln -s .config/viebrc .viebrc
 ```
 
+### Agent instructions
+
+`agents/AGENTS.md` holds my shared instructions for coding agents. Claude Code
+reads `~/.claude/CLAUDE.md`, so link it there:
+
+```sh
+mkdir -p ~/.claude && ln -s ~/.config/agents/AGENTS.md ~/.claude/CLAUDE.md
+```
+
 ## Terminal tools
 
 - [homebrew](https://brew.sh/) for Macos
