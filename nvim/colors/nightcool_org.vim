@@ -35,7 +35,7 @@ hi Comment cterm=NONE gui=NONE ctermfg=8 guifg=#985cbc
 hi Todo cterm=bold gui=bold ctermbg=NONE guifg=#c39fd8 ctermfg=7 guibg=NONE
 if get(g:, "nightcool_comments", "normal") == "bright"
 	hi Comment gui=italic guifg=#c39fd8
-	hi Todo guifg=#ffffff
+	hi Todo guifg=#e9f5e6
 elseif get(g:, "nightcool_comments", "normal") == "gray"
 	hi Comment gui=NONE guifg=#7d78a1
 	hi Todo guifg=#985cbc
@@ -101,8 +101,8 @@ hi WildMenu cterm=underline,bold gui=bold ctermbg=0 guibg=#342c6d ctermfg=15 gui
 hi WinBar cterm=bold gui=bold ctermbg=NONE guibg=NONE ctermfg=13 guifg=#a69fd8
 hi WinBarNC cterm=NONE gui=NONE ctermbg=NONE guibg=NONE ctermfg=8 guifg=#7d78a1
 
-hi ComplHint ctermfg=5 guifg=#685cbc
-hi! link ComplHintMore ComplHint
+hi ComplHint ctermfg=5 guifg=#985cbc
+hi ComplHintMore ctermfg=5 guifg=#685cbc
 
 hi DiagnosticError cterm=italic gui=italic ctermfg=1 guifg=#bc675c
 hi DiagnosticHint cterm=italic gui=italic ctermfg=8 guifg=#5c80bc
