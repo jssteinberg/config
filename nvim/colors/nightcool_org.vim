@@ -101,6 +101,8 @@ hi WildMenu cterm=underline,bold gui=bold ctermbg=0 guibg=#342c6d ctermfg=15 gui
 hi WinBar cterm=bold gui=bold ctermbg=NONE guibg=NONE ctermfg=13 guifg=#a69fd8
 hi WinBarNC cterm=NONE gui=NONE ctermbg=NONE guibg=NONE ctermfg=8 guifg=#7d78a1
 
+hi ComplHint ctermfg=5 guifg=#685cbc
+
 hi DiagnosticError cterm=italic gui=italic ctermfg=1 guifg=#bc675c
 hi DiagnosticHint cterm=italic gui=italic ctermfg=8 guifg=#5c80bc
 hi DiagnosticWarn cterm=italic gui=italic ctermfg=4 guifg=#bc985c
@@ -202,8 +204,6 @@ hi! link MiniPickMatchCurrent PmenuSel
 hi IlluminatedWordText cterm=NONE gui=NONE ctermbg=0 guibg=#342c6d
 hi! link IlluminatedWordRead IlluminatedWordText
 hi! link IlluminatedWordWrite IlluminatedWordText
-" copilot.vim
-hi CopilotSuggestion ctermfg=5 guifg=#685cbc
 " treesitter-context
 hi TreesitterContext ctermbg=0 guibg=#1a1636
 hi! link TreesitterContextLineNumber CursorLineNr
