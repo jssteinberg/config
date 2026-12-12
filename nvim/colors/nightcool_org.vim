@@ -102,6 +102,7 @@ hi WinBar cterm=bold gui=bold ctermbg=NONE guibg=NONE ctermfg=13 guifg=#a69fd8
 hi WinBarNC cterm=NONE gui=NONE ctermbg=NONE guibg=NONE ctermfg=8 guifg=#7d78a1
 
 hi ComplHint ctermfg=5 guifg=#685cbc
+hi! link ComplHintMore ComplHint
 
 hi DiagnosticError cterm=italic gui=italic ctermfg=1 guifg=#bc675c
 hi DiagnosticHint cterm=italic gui=italic ctermfg=8 guifg=#5c80bc
